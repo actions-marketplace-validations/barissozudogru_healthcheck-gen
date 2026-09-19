@@ -1,6 +1,6 @@
 {
   "name": "@barissozudogru/healthcheck-gen",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Generate Docker HEALTHCHECK instructions from Dockerfile analysis",
   "type": "module",
   "bin": {
@@ -47,6 +47,7 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.19.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
   }
 }

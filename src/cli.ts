@@ -10,6 +10,11 @@ import {
   isMinimalImage,
 } from "./index.js";
 import type { HealthcheckOverrides } from "./index.js";
+import {
+  isDockerDuration,
+  isPositiveDockerDuration,
+  isValidRetryCount,
+} from "./validation.js";
 
 const USE_COLOR = process.stdout.isTTY === true || process.stderr.isTTY === true;
 
@@ -134,6 +139,12 @@ function parseArgs(argv: string[]): ParsedArgs {
         );
         process.exit(1);
       }
+      if (!isPositiveDockerDuration(next)) {
+        console.error(
+          `${color("error", RED, BOLD)}: --interval must be a valid Docker duration`
+        );
+        process.exit(1);
+      }
       overrides.interval = next;
       i++;
     } else if (arg === "--timeout") {
@@ -141,6 +152,12 @@ function parseArgs(argv: string[]): ParsedArgs {
       if (!next || next.startsWith("--")) {
         console.error(
           `${color("error", RED, BOLD)}: --timeout requires a duration argument`
+        );
+        process.exit(1);
+      }
+      if (!isPositiveDockerDuration(next)) {
+        console.error(
+          `${color("error", RED, BOLD)}: --timeout must be a valid Docker duration`
         );
         process.exit(1);
       }
@@ -154,10 +171,10 @@ function parseArgs(argv: string[]): ParsedArgs {
         );
         process.exit(1);
       }
-      const parsed = parseInt(next, 10);
-      if (isNaN(parsed) || parsed < 1) {
+      const parsed = Number(next);
+      if (!/^\d+$/.test(next) || !isValidRetryCount(parsed)) {
         console.error(
-          `${color("error", RED, BOLD)}: --retries must be a positive integer`
+          `${color("error", RED, BOLD)}: --retries must be a positive integer no greater than 2147483647`
         );
         process.exit(1);
       }
@@ -168,6 +185,12 @@ function parseArgs(argv: string[]): ParsedArgs {
       if (!next || next.startsWith("--")) {
         console.error(
           `${color("error", RED, BOLD)}: --start-period requires a duration argument`
+        );
+        process.exit(1);
+      }
+      if (!isDockerDuration(next)) {
+        console.error(
+          `${color("error", RED, BOLD)}: --start-period must be a valid Docker duration`
         );
         process.exit(1);
       }

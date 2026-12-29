@@ -6,6 +6,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- Healthcheck override validation now rejects arrays with a clear TypeError.
+- Healthcheck override validation now rejects null values with a clear TypeError.
+- Dockerfile parsing now rejects non-string content with a clear TypeError.
+- Node.js image aliases such as `nodejs:20` are now detected as Node images.
+- Tagged generic distroless images are now identified as minimal when a fallback healthcheck is generated.
+- Docker duration overrides now accept valid trailing decimal points such as `1.s`.
+- Nginx healthchecks now use the exposed port and default to port 80.
+- Node, Python, and Go images without EXPOSE now use the documented default port 3000.
+- Alpine probe detection now ignores registry path names and Docker image digests.
+- Global Dockerfile ARG values used in FROM images no longer resolve inherited object properties.
+- Dockerfile appending now preserves instructions after a HEALTHCHECK ending with an escaped backslash.
+- CLI interval and timeout overrides now reject zero durations during argument parsing.
+- Dockerfile instructions now parse correctly when tabs separate instructions from their arguments.
+- Framework detection no longer matches names embedded in underscore-separated commands.
+- Framework detection no longer matches names embedded in hyphen-separated commands.
+- Framework detection now uses only the effective CMD and ENTRYPOINT instructions in each stage.
+- Framework detection now ignores names found only in base image tags.
+- Dockerfile appending now removes HEALTHCHECK continuations separated by comment lines.
+- Dockerfile parsing now inherits effective CMD and ENTRYPOINT metadata when the final stage references a named stage.
+
 ## [0.5.1] - 2026-08-26
 
 ### Fixed
